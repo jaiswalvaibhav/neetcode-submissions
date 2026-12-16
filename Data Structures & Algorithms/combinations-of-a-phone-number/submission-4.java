@@ -1,0 +1,37 @@
+class Solution {
+    public List<String> letterCombinations(String digits) {
+        
+        HashMap<Integer, String> map = new HashMap<>();
+        map.put(2,"abc");
+        map.put(3,"def");
+        map.put(4,"ghi");
+        map.put(5,"jkl");
+        map.put(6,"mno");
+        map.put(7,"pqrs");
+        map.put(8,"tuv");
+        map.put(9,"wxyz");
+
+        List<String> ans = new ArrayList<>();
+        if(digits.length()>0)
+            recurse(digits, 0, new StringBuilder(), ans, map);
+        return ans;   
+    }
+
+    private void recurse(String digits, int index, StringBuilder curr, List<String> ans, HashMap<Integer, String> map ){
+        // base case: if index == digits.length()
+        if(index == digits.length()){
+            ans.add(curr.toString());
+            return;
+        }
+
+        //choose digit at current index and iterate over the elements
+        int d = digits.charAt(index)-'0';
+        for(char c: map.get(d).toCharArray()){
+            curr.append(c);
+            recurse(digits, index+1, curr, ans, map);
+            curr.setLength(curr.length()-1);
+        }
+        //backtrack
+    }
+
+}
